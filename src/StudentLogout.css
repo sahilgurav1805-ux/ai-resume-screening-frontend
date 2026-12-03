@@ -1,0 +1,40 @@
+
+/* Student Dashboard Logout Button */
+
+.dashboard .sidebar .sidebar-bottom > .logout-button {
+  all: unset;
+  box-sizing: border-box;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 12px;
+  padding: 12px 14px;
+  margin-top: 12px;
+  border: 1px solid #27272a;
+  border-radius: 10px;
+  background: #18181b;
+  color: #d4d4d8;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s ease,
+              color 0.2s ease,
+              border-color 0.2s ease;
+}
+
+.dashboard .sidebar .sidebar-bottom > .logout-button:hover {
+  background: #27272a;
+  color: #f87171;
+  border-color: #7f1d1d;
+}
+
+.dashboard .sidebar .sidebar-bottom > .logout-button:focus-visible {
+  outline: 2px solid #a78bfa;
+  outline-offset: 3px;
+}
+
+.dashboard .sidebar .sidebar-bottom > .logout-button .logout-icon {
+  font-size: 18px;
+  line-height: 1;
+}

@@ -1,46 +1,40 @@
 
-* {
-  box-sizing: border-box;
-}
-
 .register-page {
   min-height: 100vh;
   display: grid;
-  grid-template-columns: 1.05fr 1fr;
-  background: #10111f;
+  grid-template-columns: 1.05fr 0.95fr;
+  background: #09090b;
+  color: #fafafa;
   font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  color: #f5f5ff;
 }
 
-/* LEFT PANEL */
+/* LEFT BRAND SECTION */
 
 .register-left {
   position: relative;
-  overflow: hidden;
+  min-height: 100vh;
+  padding: 38px 9%;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  padding: 42px 8%;
+  overflow: hidden;
+  border-right: 1px solid #27272a;
   background:
-    radial-gradient(circle at 15% 15%, rgba(111, 91, 220, 0.25), transparent 35%),
-    linear-gradient(145deg, #101329, #191936 60%, #241d45);
+    radial-gradient(ellipse at 15% 35%, rgba(124, 58, 237, 0.17), transparent 55%),
+    radial-gradient(ellipse at 90% 90%, rgba(79, 70, 229, 0.10), transparent 45%),
+    #0d0d12;
 }
 
-.register-left::after {
+.register-left::before {
   content: "";
   position: absolute;
-  inset: 0;
+  width: 420px;
+  height: 420px;
+  top: 20%;
+  left: -220px;
+  border: 1px solid rgba(139, 92, 246, 0.10);
+  border-radius: 50%;
   pointer-events: none;
-  opacity: 0.1;
-  background-image: radial-gradient(#ffffff 0.7px, transparent 0.7px);
-  background-size: 22px 22px;
-}
-
-.register-brand-row,
-.register-left-content,
-.register-preview {
-  position: relative;
-  z-index: 1;
 }
 
 .register-brand-row,
@@ -51,84 +45,111 @@
 }
 
 .register-brand-mark {
-  width: 39px;
-  height: 39px;
+  width: 42px;
+  height: 42px;
   display: grid;
   place-items: center;
   border-radius: 12px;
-  background: linear-gradient(135deg, #8471ed, #6353c8);
-  font-size: 23px;
   color: white;
+  font-size: 23px;
+  background: linear-gradient(135deg, #8b5cf6, #6d28d9);
+  box-shadow: 0 5px 25px rgba(139, 92, 246, 0.25);
 }
 
 .register-brand-name {
+  color: #fafafa;
   font-size: 23px;
   font-weight: 750;
-  letter-spacing: -0.7px;
+  letter-spacing: -1px;
+}
+
+.register-brand-name span {
+  color: #a78bfa;
 }
 
 .register-left-content {
+  position: relative;
   max-width: 550px;
-  margin: 55px 0;
+  margin: 55px 0 35px;
 }
 
-.register-eyebrow,
-.register-card-eyebrow {
-  color: #a99bf8;
-  font-size: 11px;
-  font-weight: 800;
-  letter-spacing: 2px;
+.register-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 8px 13px;
+  border: 1px solid rgba(139, 92, 246, 0.25);
+  border-radius: 30px;
+  background: rgba(139, 92, 246, 0.08);
+  color: #c4b5fd;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.2px;
+}
+
+.register-eyebrow-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #a78bfa;
+  box-shadow: 0 0 10px #8b5cf6;
 }
 
 .register-left-content h1 {
-  margin: 22px 0;
-  font-size: clamp(38px, 4.5vw, 59px);
+  margin: 27px 0 20px;
+  color: #fafafa;
+  font-size: clamp(36px, 4.1vw, 56px);
+  font-weight: 750;
   line-height: 1.12;
-  letter-spacing: -2px;
+  letter-spacing: -2.3px;
 }
 
 .register-left-content h1 span {
-  color: #a69afa;
+  color: #a78bfa;
 }
 
 .register-lead {
   max-width: 470px;
-  color: #b9bad0;
-  font-size: 15px;
-  line-height: 1.8;
+  color: #a1a1aa;
+  font-size: 14px;
+  line-height: 1.9;
 }
 
 .register-highlights {
-  list-style: none;
-  padding: 0;
-  margin-top: 32px;
   display: grid;
   gap: 17px;
+  margin-top: 32px;
 }
 
-.register-highlights li {
+.register-highlight {
   display: flex;
   align-items: center;
   gap: 13px;
-  color: #dedff0;
-  font-size: 14px;
+  color: #d4d4d8;
+  font-size: 13px;
 }
 
-.register-dot {
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: #a89afa;
-  flex-shrink: 0;
+.register-highlight-icon {
+  width: 27px;
+  height: 27px;
+  display: grid;
+  place-items: center;
+  border-radius: 8px;
+  color: #c4b5fd;
+  background: rgba(139, 92, 246, 0.14);
 }
 
 /* PREVIEW */
 
 .register-preview {
-  padding: 22px;
-  border: 1px solid rgba(174, 160, 255, 0.18);
-  border-radius: 17px;
-  background: rgba(255, 255, 255, 0.045);
+  position: relative;
+  max-width: 490px;
+  padding: 21px;
+  border: 1px solid #30303a;
+  border-radius: 16px;
+  background: rgba(24, 24, 32, 0.75);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
+  backdrop-filter: blur(12px);
 }
 
 .register-preview-top {
@@ -138,124 +159,167 @@
   gap: 15px;
 }
 
-.register-preview-top div {
-  display: grid;
-  gap: 7px;
-}
-
-.register-preview-top span:first-child {
-  color: #a99bf8;
+.register-preview-label {
+  display: block;
+  margin-bottom: 7px;
+  color: #71717a;
   font-size: 10px;
-  font-weight: 800;
-  letter-spacing: 1.3px;
+  font-weight: 700;
+  letter-spacing: 1.2px;
 }
 
 .register-preview-top strong {
-  color: white;
-  font-size: 16px;
+  color: #f4f4f5;
+  font-size: 14px;
 }
 
 .register-preview-icon {
-  width: 34px;
-  height: 34px;
+  width: 35px;
+  height: 35px;
   display: grid;
   place-items: center;
-  border-radius: 50%;
-  color: #c7bfff;
-  background: rgba(132, 113, 237, 0.2);
+  border-radius: 10px;
+  color: #86efac;
+  background: rgba(34, 197, 94, 0.10);
 }
 
 .register-preview p {
-  margin: 13px 0 0;
-  color: #b9bad0;
+  margin-top: 15px;
+  color: #a1a1aa;
   font-size: 12px;
+  line-height: 1.7;
 }
 
-/* RIGHT PANEL */
+.register-footer {
+  color: #52525b;
+  font-size: 11px;
+}
+
+/* RIGHT SECTION */
 
 .register-right {
+  min-height: 100vh;
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 35px 6%;
+  padding: 30px 7%;
   background:
-    radial-gradient(circle at 90% 10%, rgba(112, 95, 218, 0.09), transparent 30%),
-    #10111f;
+    radial-gradient(ellipse at 85% 15%, rgba(139, 92, 246, 0.07), transparent 40%),
+    #09090b;
 }
 
 .register-card {
   width: 100%;
-  max-width: 465px;
-  padding: 38px;
-  border: 1px solid #292940;
-  border-radius: 22px;
-  background: #191a2b;
-  box-shadow: 0 20px 65px rgba(0, 0, 0, 0.28);
+  max-width: 450px;
+  padding: 31px 36px;
+  border: 1px solid #27272a;
+  border-radius: 20px;
+  background: rgba(20, 20, 24, 0.94);
+  box-shadow: 0 25px 70px rgba(0, 0, 0, 0.35);
 }
 
-.register-card-top {
+.register-mobile-brand {
+  display: none;
   margin-bottom: 25px;
 }
 
+.register-card-top {
+  margin-bottom: 23px;
+}
+
+.register-card-icon {
+  width: 39px;
+  height: 39px;
+  display: grid;
+  place-items: center;
+  margin-bottom: 17px;
+  border-radius: 11px;
+  color: #c4b5fd;
+  background: rgba(139, 92, 246, 0.13);
+  font-size: 20px;
+}
+
 .register-card-eyebrow {
-  margin: 0 0 10px;
+  margin-bottom: 8px;
+  color: #a78bfa;
+  font-size: 10px;
+  font-weight: 750;
+  letter-spacing: 1.5px;
 }
 
 .register-card-top h2 {
-  margin: 0;
-  color: #f5f5ff;
-  font-size: 29px;
-  letter-spacing: -0.8px;
+  margin: 0 0 8px;
+  color: #fafafa;
+  font-size: 27px;
+  font-weight: 700;
+  letter-spacing: -0.9px;
 }
 
 .register-card-subtitle {
-  margin: 9px 0 0;
-  color: #999ab3;
-  font-size: 13px;
-  line-height: 1.6;
+  color: #a1a1aa;
+  font-size: 12px;
+  line-height: 1.7;
 }
 
 /* FORM */
 
 .register-field {
-  display: grid;
-  gap: 8px;
-  margin-bottom: 17px;
+  margin-bottom: 15px;
 }
 
 .register-field label {
-  color: #d9d9e9;
+  display: block;
+  margin-bottom: 7px;
+  color: #e4e4e7;
   font-size: 12px;
-  font-weight: 700;
+  font-weight: 600;
 }
 
 .register-field input,
 .register-field select {
   width: 100%;
-  height: 47px;
-  padding: 0 14px;
-  border: 1px solid #35354d;
+  height: 43px;
+  padding: 0 13px;
+  border: 1px solid #30303a;
   border-radius: 9px;
   outline: none;
-  background: #121321;
-  color: #f5f5ff;
-  font-size: 13px;
-  transition: 0.2s ease;
+  background: #0d0d12;
+  color: #fafafa;
+  font-family: inherit;
+  font-size: 12px;
+  transition: border-color 0.2s, box-shadow 0.2s;
 }
 
 .register-field input::placeholder {
-  color: #777890;
+  color: #52525b;
+}
+
+.register-field select {
+  cursor: pointer;
+  color: #e4e4e7;
+}
+
+.register-field select option {
+  background: #18181b;
+  color: #fafafa;
 }
 
 .register-field input:focus,
 .register-field select:focus {
-  border-color: #8875e8;
-  box-shadow: 0 0 0 3px rgba(129, 112, 230, 0.13);
+  border-color: #8b5cf6;
+  box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.12);
 }
 
-.register-field select option {
-  background: #191a2b;
-  color: #f5f5ff;
+.register-field input:disabled,
+.register-field select:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.register-field-hint {
+  margin-top: 6px;
+  color: #71717a;
+  font-size: 10px;
 }
 
 .register-input-group {
@@ -269,82 +333,156 @@
 .register-toggle {
   position: absolute;
   top: 50%;
-  right: 12px;
+  right: 13px;
   transform: translateY(-50%);
   border: none;
-  background: none;
-  color: #a99bf8;
+  background: transparent;
+  color: #a78bfa;
   font-size: 11px;
-  font-weight: 750;
+  font-weight: 650;
   cursor: pointer;
 }
 
-/* BUTTON */
+.register-toggle:hover {
+  color: #c4b5fd;
+}
+
+/* SUBMIT BUTTON */
 
 .register-submit-btn {
   width: 100%;
-  height: 49px;
+  min-height: 46px;
   margin-top: 5px;
+  padding: 0 17px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
   border: none;
-  border-radius: 10px;
-  background: linear-gradient(110deg, #7060d2, #8875e8);
+  border-radius: 9px;
   color: white;
-  font-size: 14px;
-  font-weight: 750;
-  cursor: pointer;
-  transition: 0.2s ease;
+  background: linear-gradient(110deg, #7c3aed, #8b5cf6);
+  box-shadow: 0 7px 20px rgba(124, 58, 237, 0.22);
+  font-size: 12px;
+  font-weight: 650;
+  transition: transform 0.2s, box-shadow 0.2s, opacity 0.2s;
+}
+
+.register-submit-btn span:last-child {
+  font-size: 18px;
 }
 
 .register-submit-btn:hover:not(:disabled) {
   transform: translateY(-2px);
-  box-shadow: 0 8px 22px rgba(112, 96, 210, 0.28);
+  box-shadow: 0 10px 28px rgba(124, 58, 237, 0.35);
 }
 
 .register-submit-btn:disabled {
-  opacity: 0.65;
+  opacity: 0.7;
   cursor: not-allowed;
+}
+
+.register-spinner {
+  width: 15px;
+  height: 15px;
+  border: 2px solid rgba(255, 255, 255, 0.35);
+  border-top-color: white;
+  border-radius: 50%;
+  animation: register-spin 0.7s linear infinite;
+}
+
+@keyframes register-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* ERROR */
+
+.register-alert {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin-bottom: 17px;
+  padding: 11px 13px;
+  border: 1px solid rgba(239, 68, 68, 0.25);
+  border-radius: 9px;
+  background: rgba(239, 68, 68, 0.08);
+  color: #fca5a5;
+  font-size: 11px;
+  line-height: 1.6;
+}
+
+.register-alert span {
+  flex-shrink: 0;
+  width: 18px;
+  height: 18px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: rgba(239, 68, 68, 0.2);
+  font-weight: 700;
 }
 
 /* FOOTER */
 
+.register-divider {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  margin: 22px 0 16px;
+}
+
+.register-divider::before,
+.register-divider::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: #30303a;
+}
+
+.register-divider span {
+  color: #71717a;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 1.1px;
+}
+
 .register-auth-switch {
-  margin: 24px 0 0;
   text-align: center;
-  color: #999ab3;
-  font-size: 12px;
+  color: #a1a1aa;
+  font-size: 11px;
 }
 
 .register-link-btn {
+  margin-left: 5px;
+  padding: 0;
   border: none;
-  background: none;
-  color: #a99bf8;
-  font-size: 12px;
-  font-weight: 750;
+  background: transparent;
+  color: #a78bfa;
+  font-size: 11px;
+  font-weight: 650;
   cursor: pointer;
 }
 
 .register-link-btn:hover {
+  color: #c4b5fd;
   text-decoration: underline;
 }
 
-.register-alert {
-  margin-bottom: 18px;
-  padding: 12px 14px;
-  border: 1px solid #693b50;
-  border-radius: 9px;
-  background: #321e2b;
-  color: #ffaaaa;
-  font-size: 12px;
-  line-height: 1.5;
-}
-
-.register-mobile-brand {
-  display: none;
+.register-security-note {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  margin-top: 22px;
+  color: #71717a;
+  font-size: 9px;
 }
 
 /* RESPONSIVE */
 
-@media (max-width: 950px) {
+@media (max-width: 1000px) {
   .register-page {
     grid-template-columns: 0.9fr 1.1fr;
   }
@@ -354,11 +492,7 @@
   }
 
   .register-card {
-    padding: 30px 25px;
-  }
-
-  .register-left-content h1 {
-    font-size: 39px;
+    padding: 27px;
   }
 }
 
@@ -373,26 +507,25 @@
 
   .register-right {
     min-height: 100vh;
-    padding: 28px 18px;
+    padding: 22px 16px;
   }
 
   .register-card {
-    max-width: 480px;
-    padding: 30px 23px;
+    max-width: 470px;
+    padding: 25px 22px;
   }
 
   .register-mobile-brand {
     display: flex;
-    margin-bottom: 32px;
   }
 }
 
-@media (max-width: 400px) {
+@media (max-width: 380px) {
   .register-card {
-    padding: 25px 18px;
+    padding: 22px 17px;
   }
 
-  .register-card-top h2 {
-    font-size: 25px;
+  .register-security-note {
+    font-size: 8px;
   }
 }

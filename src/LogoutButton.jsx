@@ -13,8 +13,13 @@ function LogoutButton() {
   }
 
   return (
-    <button onClick={handleLogout}>
-      Logout
+    <button
+      type="button"
+      className="logout-button"
+      onClick={handleLogout}
+    >
+      <span className="logout-icon">↪</span>
+      <span>Logout</span>
     </button>
   )
 }

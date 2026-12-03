@@ -21,6 +21,10 @@ function ProtectedRoute({ children, allowedRole }) {
       return <Navigate to="/recruiter-dashboard" replace />
     }
 
+    if (role === 'ADMIN') {
+      return <Navigate to="/admin-dashboard" replace />
+    }
+
     return <Navigate to="/login" replace />
   }
 
