@@ -16,6 +16,39 @@ function Register({ onSwitchToLogin, onRegisterSuccess }) {
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState('')
 
+  const passwordRules = [
+    {
+      label: 'At least 8 characters',
+      valid: password.length >= 8 && password.length <= 64,
+    },
+    {
+      label: 'One uppercase letter (A-Z)',
+      valid: /[A-Z]/.test(password),
+    },
+    {
+      label: 'One lowercase letter (a-z)',
+      valid: /[a-z]/.test(password),
+    },
+    {
+      label: 'One number (0-9)',
+      valid: /\d/.test(password),
+    },
+    {
+      label: 'One special character (@#$%^&+=!)',
+      valid: /[@#$%^&+=!]/.test(password),
+    },
+    {
+      label: 'No spaces',
+      valid: !/\s/.test(password),
+    },
+  ]
+
+  const isPasswordValid = passwordRules.every(rule => rule.valid)
+  const passwordsMatch =
+    password.length > 0 && password === confirmPassword
+
+  const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
+
   const handleRegister = async (e) => {
     e.preventDefault()
     setError('')
@@ -28,19 +61,17 @@ function Register({ onSwitchToLogin, onRegisterSuccess }) {
       return
     }
 
-    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
-
     if (!emailRegex.test(trimmedEmail)) {
       setError('Please enter a valid email address.')
       return
     }
 
-    if (password.length < 6) {
-      setError('Password must be at least 6 characters long.')
+    if (!isPasswordValid) {
+      setError('Please satisfy all password requirements.')
       return
     }
 
-    if (password !== confirmPassword) {
+    if (!passwordsMatch) {
       setError('Passwords do not match.')
       return
     }
@@ -49,6 +80,8 @@ function Register({ onSwitchToLogin, onRegisterSuccess }) {
       role === 'RECRUITER'
         ? '/api/auth/register/recruiter'
         : '/api/auth/register'
+
+    const baseUrl = API_BASE_URL.replace(/\/+$/, '')
 
     const requestData = {
       name: trimmedName,
@@ -59,8 +92,6 @@ function Register({ onSwitchToLogin, onRegisterSuccess }) {
     try {
       setLoading(true)
 
-      const baseUrl = API_BASE_URL.replace(/\/$/, '')
-
       const response = await axios.post(
         `${baseUrl}${endpoint}`,
         requestData
@@ -68,15 +99,23 @@ function Register({ onSwitchToLogin, onRegisterSuccess }) {
 
       onRegisterSuccess?.(response.data)
     } catch (err) {
-      console.error('Registration error:', err)
+      const responseData = err.response?.data
 
-      const errorMessage =
-        typeof err.response?.data === 'string'
-          ? err.response.data
-          : err.response?.data?.message ||
-            'Registration failed. Please try again.'
+      let message = 'Registration failed. Please try again.'
 
-      setError(errorMessage)
+      if (typeof responseData === 'string') {
+        message = responseData
+      } else if (responseData) {
+        message =
+          responseData.password ||
+          responseData.email ||
+          responseData.name ||
+          responseData.error ||
+          responseData.message ||
+          message
+      }
+
+      setError(message)
     } finally {
       setLoading(false)
     }
@@ -85,206 +124,235 @@ function Register({ onSwitchToLogin, onRegisterSuccess }) {
   return (
     <div className="register-page">
 
-      {/* LEFT BRAND SECTION */}
-      <aside className="register-left">
+      {/* LEFT PANEL */}
+      <section className="register-left">
 
         <div className="register-brand-row">
-          <div className="register-brand-mark">✦</div>
-          <span className="register-brand-name">
-            Resume<span>IQ</span>
-          </span>
+          <div className="register-brand-mark">R</div>
+          <span className="register-brand-name">ResumeIQ</span>
         </div>
 
         <div className="register-left-content">
 
           <div className="register-eyebrow">
             <span className="register-eyebrow-dot"></span>
-            YOUR NEXT CHAPTER STARTS HERE
+            INTELLIGENT RESUME ANALYSIS
           </div>
 
           <h1>
-            Create new
-            <span> possibilities.</span>
+            Build your career
             <br />
-            Discover better
-            <span> matches.</span>
+            with <span>confidence.</span>
           </h1>
 
           <p className="register-lead">
-            Whether you're growing your career or building
-            your team, ResumeIQ brings intelligent resume
-            screening and skill insights into one workspace.
+            Make smarter career decisions with AI-powered resume
+            analysis, skill insights, and recruiter tools.
           </p>
 
           <div className="register-highlights">
+
             <div className="register-highlight">
-              <span className="register-highlight-icon">✦</span>
-              <span>AI-powered resume intelligence</span>
+              <div className="register-highlight-icon">✦</div>
+              <div>
+                <strong>AI-powered analysis</strong>
+                <span>Understand your resume against job requirements.</span>
+              </div>
             </div>
 
             <div className="register-highlight">
-              <span className="register-highlight-icon">✓</span>
-              <span>Understand skills and job alignment</span>
+              <div className="register-highlight-icon">◎</div>
+              <div>
+                <strong>Skill insights</strong>
+                <span>Identify your strengths and missing skills.</span>
+              </div>
             </div>
 
             <div className="register-highlight">
-              <span className="register-highlight-icon">↗</span>
-              <span>One platform for candidates and recruiters</span>
+              <div className="register-highlight-icon">⌘</div>
+              <div>
+                <strong>Recruiter workspace</strong>
+                <span>Screen multiple resumes efficiently.</span>
+              </div>
             </div>
+
           </div>
-        </div>
 
-        <div className="register-preview">
-          <div className="register-preview-top">
-            <div>
+          <div className="register-preview">
+            <div className="register-preview-top">
               <span className="register-preview-label">
-                YOUR WORKSPACE
+                RESUMEIQ ANALYSIS
               </span>
-              <strong>Built around better decisions.</strong>
+              <span className="register-preview-icon">✦</span>
             </div>
 
-            <span className="register-preview-icon">✓</span>
+            <div className="register-preview-content">
+              <div className="register-preview-line wide"></div>
+              <div className="register-preview-line medium"></div>
+              <div className="register-preview-line short"></div>
+            </div>
+
+            <div className="register-preview-status">
+              <span className="register-preview-status-dot"></span>
+              AI analysis ready
+            </div>
           </div>
 
-          <p>
-            Start with an account. Discover a smarter way
-            to evaluate resumes and skills.
-          </p>
         </div>
 
         <div className="register-footer">
-          © {new Date().getFullYear()} ResumeIQ. All rights reserved.
+          © 2026 ResumeIQ. Built for smarter hiring.
         </div>
 
-      </aside>
+      </section>
 
-      {/* RIGHT REGISTER SECTION */}
-      <main className="register-right">
+      {/* RIGHT PANEL */}
+      <section className="register-right">
 
         <div className="register-card">
 
           <div className="register-mobile-brand">
-            <div className="register-brand-mark">✦</div>
-            <span className="register-brand-name">
-              Resume<span>IQ</span>
-            </span>
+            <div className="register-brand-mark">R</div>
+            <span className="register-brand-name">ResumeIQ</span>
           </div>
 
           <div className="register-card-top">
-
             <div className="register-card-icon">✦</div>
 
-            <p className="register-card-eyebrow">
+            <div className="register-card-eyebrow">
               GET STARTED
-            </p>
+            </div>
 
             <h2>Create your account</h2>
 
             <p className="register-card-subtitle">
-              Set up your ResumeIQ workspace in a few steps.
+              Join ResumeIQ and take the next step in your career.
             </p>
-
           </div>
 
           {error && (
-            <div className="register-alert" role="alert">
+            <div className="register-alert">
               <span>!</span>
               {error}
             </div>
           )}
 
-          <form onSubmit={handleRegister} noValidate>
+          <form className="register-form" onSubmit={handleRegister}>
 
             <div className="register-field">
-              <label htmlFor="reg-name">Full name</label>
-
+              <label htmlFor="fullName">Full name</label>
               <input
-                id="reg-name"
+                id="fullName"
                 type="text"
                 placeholder="Enter your full name"
-                autoComplete="name"
                 value={fullName}
                 onChange={(e) => setFullName(e.target.value)}
-                disabled={loading}
+                autoComplete="name"
                 required
               />
             </div>
 
             <div className="register-field">
-              <label htmlFor="reg-email">Email address</label>
-
+              <label htmlFor="email">Email address</label>
               <input
-                id="reg-email"
+                id="email"
                 type="email"
                 placeholder="you@example.com"
-                autoComplete="email"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
-                disabled={loading}
+                autoComplete="email"
                 required
               />
             </div>
 
             <div className="register-field">
-              <label htmlFor="reg-role">I am joining as</label>
-
+              <label htmlFor="role">Account type</label>
               <select
-                id="reg-role"
+                id="role"
                 value={role}
                 onChange={(e) => setRole(e.target.value)}
-                disabled={loading}
               >
-                <option value="STUDENT">Student / Candidate</option>
+                <option value="STUDENT">Student</option>
                 <option value="RECRUITER">Recruiter</option>
               </select>
-
-              <p className="register-field-hint">
-                Choose the account type that best describes you.
-              </p>
+              <span className="register-field-hint">
+                Choose the account type that matches your use.
+              </span>
             </div>
 
             <div className="register-field">
-              <label htmlFor="reg-password">Password</label>
+              <label htmlFor="password">Password</label>
 
               <div className="register-input-group">
                 <input
-                  id="reg-password"
+                  id="password"
                   type={showPassword ? 'text' : 'password'}
-                  placeholder="Create a password (min. 6 characters)"
-                  autoComplete="new-password"
+                  placeholder="Create a strong password"
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
-                  disabled={loading}
+                  autoComplete="new-password"
                   required
                 />
 
                 <button
                   type="button"
                   className="register-toggle"
-                  onClick={() => setShowPassword((prev) => !prev)}
-                  disabled={loading}
+                  onClick={() => setShowPassword(!showPassword)}
                   aria-label={showPassword ? 'Hide password' : 'Show password'}
                 >
                   {showPassword ? 'Hide' : 'Show'}
                 </button>
               </div>
+
+              {password.length > 0 && (
+                <div className="password-requirements">
+                  <div className="password-requirements-heading">
+                    PASSWORD REQUIREMENTS
+                  </div>
+
+                  <div className="password-requirements-grid">
+                    {passwordRules.map((rule, index) => (
+                      <div
+                        key={index}
+                        className={`password-requirement ${
+                          rule.valid ? 'valid' : ''
+                        }`}
+                      >
+                        <span className="requirement-icon">
+                          {rule.valid ? '✓' : '○'}
+                        </span>
+                        <span>{rule.label}</span>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              )}
             </div>
 
             <div className="register-field">
-              <label htmlFor="reg-confirm-password">
-                Confirm password
-              </label>
+              <label htmlFor="confirmPassword">Confirm password</label>
 
               <input
-                id="reg-confirm-password"
+                id="confirmPassword"
                 type={showPassword ? 'text' : 'password'}
                 placeholder="Re-enter your password"
-                autoComplete="new-password"
                 value={confirmPassword}
                 onChange={(e) => setConfirmPassword(e.target.value)}
-                disabled={loading}
+                autoComplete="new-password"
                 required
               />
+
+              {confirmPassword.length > 0 && (
+                <div
+                  className={`password-match ${
+                    passwordsMatch ? 'valid' : 'invalid'
+                  }`}
+                >
+                  {passwordsMatch
+                    ? '✓ Passwords match'
+                    : '✕ Passwords do not match'}
+                </div>
+              )}
             </div>
 
             <button
@@ -299,7 +367,7 @@ function Register({ onSwitchToLogin, onRegisterSuccess }) {
                 </>
               ) : (
                 <>
-                  Create your account
+                  Create account
                   <span>→</span>
                 </>
               )}
@@ -308,12 +376,11 @@ function Register({ onSwitchToLogin, onRegisterSuccess }) {
           </form>
 
           <div className="register-divider">
-            <span>ALREADY REGISTERED?</span>
+            <span>OR</span>
           </div>
 
-          <p className="register-auth-switch">
+          <div className="register-auth-switch">
             Already have an account?
-
             <button
               type="button"
               className="register-link-btn"
@@ -321,16 +388,17 @@ function Register({ onSwitchToLogin, onRegisterSuccess }) {
             >
               Sign in
             </button>
-          </p>
+          </div>
 
-          <p className="register-security-note">
-            <span>♢</span>
-            Secure registration · Your information stays protected
-          </p>
+          <div className="register-security-note">
+            <span>▣</span>
+            Your account is protected with secure authentication.
+          </div>
 
         </div>
 
-      </main>
+      </section>
+
     </div>
   )
 }
